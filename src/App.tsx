@@ -23,7 +23,7 @@ import ForecastPage from "./pages/Forecast";
 import Billing from "./pages/Billing";
 import Workload from "./pages/Workload";
 import DemoDashboard from "./pages/DemoDashboard";
-import SupportChat from "./components/SupportChat";
+
 
 export default function App() {
   const { user, token, logout } = useAuth();
@@ -36,7 +36,7 @@ export default function App() {
   if (pathname === "/" && !token) return <Home />;
   const open: Record<string, ReactElement> = {
     "/terms": <Legal doc="terms" />, "/privacy": <Legal doc="privacy" />,
-    "/refunds": <Legal doc="refunds" />, "/contact": <Contact />, "/support": <SupportChat/>
+    "/refunds": <Legal doc="refunds" />, "/contact": <Contact />,
     "/demo": <DemoDashboard />,
   };
   if (open[pathname]) return <PublicShell>{open[pathname]}</PublicShell>;
