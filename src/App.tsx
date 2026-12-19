@@ -65,9 +65,11 @@ export default function App() {
           </aside>
         )}
         <div>
+          { !isAuth && (
           <Routes>
             <Route path="/demo" element={<DemoDashboard />} />
           </Routes>
+          )}
         </div>
         <div className={isAuth ? "self-center w-full px-6 pb-12" : ""}>
         <Routes>
