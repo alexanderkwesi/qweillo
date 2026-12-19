@@ -334,7 +334,7 @@ export default function Home() {
     <div className="bg-white overflow-x-hidden">
       <style>{CSS}</style>
       <header className={`${wrap} py-4 flex items-center gap-4`}>
-        <img src="../../../../public/logo.png" alt="" style={{ height: "106px" }} />
+        <img src="/src/logo.png" alt="" style={{ height: "106px" }} />
         <Link to="/demo" className="ml-auto font-semibold text-[#5B21F5]">Demo</Link>
         <Link to="/login" className="font-semibold">Log in</Link>
         <Link to="/signup" className="px-4 py-2 btn btn-primary text-sm">Sign up</Link>
