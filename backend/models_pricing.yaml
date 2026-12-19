@@ -1,0 +1,17 @@
+# price per 1,000 tokens in USD; local models report compute $0 + cloud-equivalent
+models:
+  llama3.1:8b:
+    input: 0.0
+    output: 0.0
+    cloud_equiv_input: 0.0005
+    cloud_equiv_output: 0.0015
+  qwen2.5:7b:
+    input: 0.0
+    output: 0.0
+    cloud_equiv_input: 0.0004
+    cloud_equiv_output: 0.0012
+  mistral:7b:
+    input: 0.0
+    output: 0.0
+    cloud_equiv_input: 0.0005
+    cloud_equiv_output: 0.0015

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Qweillo site map (full application structure).
+  Replace the base attribute with your production domain.
+  access: public = no login | auth = login only | paid = login + active paid plan
+-->
+<sitemap app="Qweillo" base="https://YOUR-DOMAIN" version="1.0" generated="2026-12-13">
+
+  <navigation>
+    <public-links>
+      <link path="/terms"/>
+      <link path="/privacy"/>
+      <link path="/refunds"/>
+      <link path="/contact"/>
+    </public-links>
+    <app-tabs requires="paid">
+      <tab order="1" path="/dashboard" label="Dashboard"/>
+      <tab order="2" path="/projects" label="Projects"/>
+      <tab order="3" path="/teams" label="Teams"/>
+      <tab order="4" path="/workload" label="Workload" new="true"/>
+      <tab order="5" path="/billing" label="Billing"/>
+      <tab order="6" path="/settings" label="Settings"/>
+    </app-tabs>
+  </navigation>
+
+  <!-- ============ PUBLIC ============ -->
+  <section id="public" access="public">
+    <page path="/" title="Home" source="pages/Home.tsx">
+      <description>Landing page. Logged-in users are redirected to /dashboard.</description>
+    </page>
+    <page path="/login" title="Log in" source="pages/Login.tsx"/>
+    <page path="/signup" title="Sign up" source="pages/Signup.tsx"/>
+    <page path="/forgot" title="Forgot password" source="pages/Forgot.tsx"/>
+    <page path="/reset" title="Reset password" source="pages/Reset.tsx">
+      <description>Opened from the emailed reset link.</description>
+    </page>
+    <page path="/terms" title="Terms" source="pages/Legal.tsx"/>
+    <page path="/privacy" title="Privacy policy" source="pages/Legal.tsx"/>
+    <page path="/refunds" title="Refund policy" source="pages/Legal.tsx"/>
+    <page path="/contact" title="Contact" source="pages/Contact.tsx"/>
+  </section>
+
+  <!-- ============ LOGGED IN, PLAN NOT REQUIRED ============ -->
+  <section id="account" access="auth">
+    <page path="/billing" title="Billing" source="pages/Billing.tsx">
+      <description>Plan chooser and PayPal checkout. Unpaid users are sent here by the paywall.</description>
+      <state name="choose-plan"/>
+      <state name="confirming-payment" query="paypal=success&amp;subscription_id"/>
+      <state name="active-plan"/>
+    </page>
+  </section>
+
+  <!-- ============ LOGGED IN + PAID ============ -->
+  <section id="app" access="paid">
+    <page path="/dashboard" title="Dashboard" source="pages/Dashboard.tsx">
+      <feature name="Token usage"/>
+      <feature name="Mentions" new="true"/>
+      <feature name="Recent projects"/>
+    </page>
+
+    <page path="/projects" title="Projects" source="pages/Projects.tsx">
+      <feature name="Project list"/>
+      <feature name="Create project"/>
+
+      <page path="/projects/:id" title="Project" source="pages/Project.tsx" params="id">
+        <feature name="Plan and milestones"/>
+        <feature name="Task list view" new="true"/>
+        <feature name="Task kanban board (drag between columns)" new="true"/>
+        <feature name="Filters: milestone, assignee, sort" new="true"/>
+        <feature name="Export project data (JSON, CSV)" new="true"/>
+
+        <page path="/projects/:id/forecast" title="Forecast" source="pages/Forecast.tsx" params="id">
+          <description>Forecast vs actual cost.</description>
+        </page>
+        <page path="/projects/:id/diagrams" title="Diagrams" source="pages/Diagrams.tsx" params="id"/>
+        <page path="/projects/:id/sprints" title="Sprints" source="pages/Sprints.tsx" params="id"/>
+      </page>
+
+      <page path="/milestones/:id" title="Milestone" source="pages/Milestone.tsx" params="id">
+        <feature name="Tasks and assignees"/>
+        <feature name="Documents and review"/>
+        <feature name="Task details panel" new="true"/>
+      </page>
+    </page>
+
+    <panel id="task-details" title="Task details" new="true" openedFrom="/projects/:id /milestones/:id">
+      <feature name="Status"/>
+      <feature name="Priority"/>
+      <feature name="Due date"/>
+      <feature name="Assignee"/>
+      <feature name="Comments with @mentions"/>
+    </panel>
+
+    <page path="/teams" title="Teams" source="pages/Teams.tsx">
+      <feature name="Members and roles"/>
+      <feature name="Activity feed"/>
+    </page>
+
+    <page path="/workload" title="Workload" source="pages/Workload.tsx" new="true">
+      <feature name="Open days per person vs capacity"/>
+      <feature name="Over-capacity alerts"/>
+    </page>
+
+    <page path="/settings" title="Settings" source="pages/Settings.tsx">
+      <feature name="Account"/>
+      <feature name="Plan management"/>
+      <feature name="Export all data" new="true"/>
+    </page>
+  </section>
+
+  <redirects>
+    <redirect from="/" to="/dashboard" when="logged-in"/>
+    <redirect from="/dashbard" to="/dashboard"/>
+    <redirect from="*" to="/" note="any unknown URL"/>
+    <redirect from="(paid pages)" to="/billing" when="no-active-plan"/>
+    <redirect from="(app pages)" to="/login" when="logged-out"/>
+  </redirects>
+
+  <api-endpoints-added new="true">
+    <endpoint method="GET" path="/projects/{id}/board"/>
+    <endpoint method="PUT" path="/tasks/{id}/meta"/>
+    <endpoint method="GET POST" path="/tasks/{id}/comments"/>
+    <endpoint method="DELETE" path="/comments/{id}"/>
+    <endpoint method="GET" path="/me/mentions"/>
+    <endpoint method="GET" path="/projects/{id}/export"/>
+    <endpoint method="GET" path="/export"/>
+    <endpoint method="GET" path="/workload"/>
+  </api-endpoints-added>
+</sitemap>
