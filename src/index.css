@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-[#F7F7FC] text-[#0A0F2C] antialiased; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+.card { @apply bg-white border border-slate-200; }
+.input { @apply bg-white border border-slate-300 outline-none; }
+.input:focus { @apply border-violet-600 ring-4 ring-violet-100; }
+.btn { @apply font-semibold transition; }
+.btn:focus-visible, a:focus-visible { @apply outline outline-2 outline-offset-2 outline-violet-600; }
+.btn-primary { @apply bg-[#5B21F5] text-white hover:bg-[#4815D1]; }
+.btn-soft { @apply bg-slate-100 text-[#0A0F2C] hover:bg-slate-200; }
+.btn-gold { @apply bg-[#FFB21A] text-[#0A0F2C] hover:bg-[#F29F00]; }
+.err { @apply my-3 p-3 rounded-lg bg-red-50 text-red-700 text-sm; }
+.card.rounded { border-radius: 1rem; }
+.input.rounded, .btn { border-radius: 0.65rem; }
