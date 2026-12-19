@@ -65,7 +65,9 @@ export default function App() {
           </aside>
         )}
         <div>
-          <Route path="/demo" element={<DemoDashboard />} />
+          <Routes>
+            <Route path="/demo" element={<DemoDashboard />} />
+          </Routes>
         </div>
         <div className={isAuth ? "self-center w-full px-6 pb-12" : ""}>
         <Routes>
