@@ -335,7 +335,8 @@ export default function Home() {
       <style>{CSS}</style>
       <header className={`${wrap} py-4 flex items-center gap-4`}>
         <img src="/public/logo.png" alt="" style={{ height: "106px" }} />
-        <Link to="/login" className="ml-auto font-semibold">Log in</Link>
+        <Link to="/demo" className="ml-auto font-semibold text-[#5B21F5]">Demo</Link>
+        <Link to="/login" className="font-semibold">Log in</Link>
         <Link to="/signup" className="px-4 py-2 btn btn-primary text-sm">Sign up</Link>
       </header>
 
@@ -349,6 +350,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/signup" className={primary}>Start your first project</Link>
+            <Link to="/demo" className="px-5 py-3 btn btn-soft">Try the live demo</Link>
             <a href="#how" className="px-5 py-3 btn btn-soft">See how it works</a>
           </div>
         </div>
@@ -391,7 +393,10 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight max-w-3xl leading-[1.05]">Your whole project on one screen</h2>
           <p className="mt-5 text-xl text-slate-300 max-w-2xl">Open Qweillo and see what is due, who owns it and what is waiting for your approval.</p>
           <div className="mt-12"><DashboardPreview /></div>
-          <p className="mt-6 text-sm text-slate-400">Sample data shown.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <p className="text-sm text-slate-400">Sample data shown.</p>
+            <Link to="/demo" className={primary}>Try it yourself, no sign-up</Link>
+          </div>
         </div>
       </section>
 
