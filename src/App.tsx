@@ -21,6 +21,7 @@ import Teams from "./pages/Teams";
 import ForecastPage from "./pages/Forecast";
 import Billing from "./pages/Billing";
 import Workload from "./pages/Workload";
+import DemoDashboard from "./pages/DemoDashboard";
 
 export default function App() {
   const { user, token, logout } = useAuth();
@@ -63,6 +64,9 @@ export default function App() {
             <Link to="/" className="w-full max-w-lg"><img src="/logo.png" alt="Qweillo home" className="w-full lg:bg-white lg:p-8 lg:rounded-3xl" /></Link>
           </aside>
         )}
+        <div>
+          <Route path="/demo" element={<DemoDashboard />} />
+        </div>
         <div className={isAuth ? "self-center w-full px-6 pb-12" : ""}>
         <Routes>
           <Route path="/login" element={<Login />} />
@@ -82,7 +86,7 @@ export default function App() {
           <Route path="/projects/:id" element={<PaidRoute><ProjectPage /></PaidRoute>} />
           <Route path="/projects/:id/forecast" element={<PaidRoute><ForecastPage /></PaidRoute>} />
           <Route path="/milestones/:id" element={<PaidRoute><MilestonePage /></PaidRoute>} />
-
+          
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </div>
