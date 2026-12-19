@@ -36,7 +36,7 @@ export default function App() {
   if (pathname === "/" && !token) return <Home />;
   const open: Record<string, ReactElement> = {
     "/terms": <Legal doc="terms" />, "/privacy": <Legal doc="privacy" />,
-    "/refunds": <Legal doc="refunds" />, "https://www.qweillo.app/contact": <Contact />,
+    "/refunds": <Legal doc="refunds" />, "/contact": <Contact />,
     "/demo": <DemoDashboard />,
   };
   if (open[pathname]) return <PublicShell>{open[pathname]}</PublicShell>;
