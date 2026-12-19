@@ -36,7 +36,7 @@ export default function App() {
   if (pathname === "/" && !token) return <Home />;
   const open: Record<string, ReactElement> = {
     "/terms": <Legal doc="terms" />, "/privacy": <Legal doc="privacy" />,
-    "/refunds": <Legal doc="refunds" />, "/contact": <Contact />, "support/contact": <SupportChat/>
+    "/refunds": <Legal doc="refunds" />, "/contact": <Contact />, "/support": <SupportChat/>
     "/demo": <DemoDashboard />,
   };
   if (open[pathname]) return <PublicShell>{open[pathname]}</PublicShell>;
