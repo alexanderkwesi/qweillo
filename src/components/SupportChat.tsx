@@ -41,7 +41,7 @@ export default function SupportChat() {
             <input aria-label="Your question" className="flex-1 p-2 rounded input" maxLength={1000} value={text} onChange={e => setText(e.target.value)} />
             <button className="px-3 py-2 btn btn-primary" disabled={busy || !text.trim()}>Send</button>
           </form>
-          <a href="https://www.qweillo.app/contact" className="block mt-2 text-violet-700 underline">Contact a person</a>
+          <a href="#" className="block mt-2 text-violet-700 underline">visit the contact page for more support</a>
         </div>
       )}
       <button className="px-4 py-3 btn btn-primary shadow-lg" aria-expanded={open} onClick={() => setOpen(!open)}>
