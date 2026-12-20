@@ -1,4 +1,4 @@
-"""Run once per mode: python paypal_setup.py PRO_PRICE ENTERPRISE_PRICE   (USD per month)"""
+"""Run once per mode: python paypal_setup.py PRO_PRICE ENTERPRISE_PRICE   (NGN per month)"""
 import re
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ for tier, price in [("PRO", pro), ("ENTERPRISE", enterprise)]:
         "billing_cycles": [{
             "frequency": {"interval_unit": "MONTH", "interval_count": 1},
             "tenure_type": "REGULAR", "sequence": 1, "total_cycles": 0,
-            "pricing_scheme": {"fixed_price": {"value": price, "currency_code": "USD"}}}],
+            "pricing_scheme": {"fixed_price": {"value": price, "currency_code": "NGN"}}}],
         "payment_preferences": {"auto_bill_outstanding": True,
                                 "payment_failure_threshold": 2}})
     print(f"PAYPAL_PLAN_{tier}={plan['id']}")
