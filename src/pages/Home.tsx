@@ -53,8 +53,8 @@ const INCLUDED = [
 ];
 
 const PLANS = [
-  ["Pro", "$19", "1,000,000", VIOLET],
-  ["Enterprise", "$79", "5,000,000", "#B8B3D6"],
+  ["Pro", "NGN1000", "1,000,000", VIOLET],
+  ["Enterprise", "NGN4000", "5,000,000", "#B8B3D6"],
 ] as const;
 
 const CSS = `
