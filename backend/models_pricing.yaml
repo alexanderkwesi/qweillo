@@ -1,4 +1,4 @@
-# price per 1,000 tokens in USD; local models report compute $0 + cloud-equivalent
+# price per 1,000 tokens in NGN; local models report compute $0 + cloud-equivalent
 models:
   llama3.1:8b:
     input: 0.0
