@@ -5,10 +5,10 @@ import { api, errorText } from "../api";
 
 type Plan = { tier: string; tokens: number; price: string };
 
-// backend sends e.g. "USD 19.00"
+// backend sends e.g. "NGN 19.00"
 const money = (s: string) => {
   const [cur, val] = s.split(" ");
-  return cur === "USD" && val ? `$${val}` : s;
+  return cur === "NGN" && val ? `$${val}` : s;
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
