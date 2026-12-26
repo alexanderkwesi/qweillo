@@ -8,8 +8,8 @@ services:
   backend:
     build:
       context: ./backend
-    command: uvicorn pm_agent.api:app --host 0.0.0.0 --port 7000
-    ports: ["7000:7000"]
+    command: uvicorn pm_agent.api:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434/v1
       - OLLAMA_MODEL=llama3.1:8b
