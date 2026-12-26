@@ -10,7 +10,7 @@ export default defineConfig({
     allowedHosts: ["*","http://localhost:5179",".qweillo.app"],
     proxy: {
       "/api": {
-        target: "http://qweillo-0a10ff.localhost:8100",
+        target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
     },
