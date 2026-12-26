@@ -29,7 +29,7 @@ from .taskboard import router as taskboard_router
 
 app = FastAPI(title="PM Agent")
 app.add_middleware(
-    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+    CORSMiddleware, allow_origins=["*", "http://qweillo-complete-5c445e.localhost:8100" ,"http://localhost:5179"], allow_methods=["*"], allow_headers=["*"],
     expose_headers=["Content-Disposition"],
 )
 app.include_router(auth_router)
@@ -235,4 +235,4 @@ app.include_router(build_support_router(llm))
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="http://127.0.0.1", port=8000, log_level="info")
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
