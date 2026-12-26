@@ -5,6 +5,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5179,
-    allowedHosts: ['qweillo.app'],
+    allowedHosts: ['qweillo.app', '*', 'http://localhost:5173'],
   },
 });
