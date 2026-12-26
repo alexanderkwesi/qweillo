@@ -1,4 +1,4 @@
-"""Run with the backend up: python check_endpoints.py [http://localhost:8000]"""
+"""Run with the backend up: python check_endpoints.py [http://localhost:7000]"""
 import json, re, sys, urllib.request
 base = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:7000"
 need = """post /auth/login,post /auth/signup,get /auth/me,patch /auth/me,post /auth/me/password,get /auth/me/billing,post /auth/forgot,post /auth/reset,get /projects,post /projects,get /projects/{},post /projects/{}/plan,get /projects/{}/forecast,patch /tasks/{}/status,post /milestones/{}/approve""".split(",")
