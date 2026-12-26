@@ -1,12 +1,22 @@
 import os
-from sqlmodel import create_engine
+from dotenv import load_dotenv
+from sqlmodel import SQLModel, Session, create_engine
 
-# Environment variable wins; then .env; then a safe SQLite default
-DB_URL = os.getenv("DB_URL")
-if not DB_URL:
-    # load from .env if present (python-dotenv already in requirements)
-    from dotenv import load_dotenv
-    load_dotenv()
-    DB_URL = os.getenv("DB_URL", "sqlite:///./pm.db")
+load_dotenv()
+
+DB_URL = os.getenv("DB_URL", "sqlite:///./pm.db")
+# If you want Postgres support too, psycopg2-binary is already installed,
+# so postgresql:// URLs will work as well.
 
 engine = create_engine(DB_URL, echo=False, pool_pre_ping=True)
+
+
+def init_db() -> None:
+    """Create all tables. Call this on app startup."""
+    SQLModel.metadata.create_all(engine)
+
+
+def get_session():
+    """Yield a DB session for FastAPI dependency injection."""
+    with Session(engine) as session:
+        yield session
