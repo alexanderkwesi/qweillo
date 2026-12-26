@@ -15,7 +15,7 @@ services:
       - OLLAMA_MODEL=llama3.1:8b
       - DB_URL=sqlite:///./pm.db
     depends_on: [ollama]
-    volumes: ["./backend:/app"]
+    volumes: ["./backend:/pm_gent"]
 
   web:
     build:
