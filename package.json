@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n src,api -c cyan,magenta \"vite\" \"npm:dev:api\"",
-    "dev:api": "python.exe -m backend.pm_agent.api --reload --host 127.0.0.1 --port 8001",
+    "dev:api": "python.exe -m backend.pm_agent.api --reload --host 127.0.0.1 --port 7000",
     "dev:web": "vite",
     "build": "vite build",
     "preview": "vite preview"
