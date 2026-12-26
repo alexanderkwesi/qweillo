@@ -235,4 +235,4 @@ app.include_router(build_support_router(llm))
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="http://qweillo-0a10ff.localhost", port=8000, log_level="info")
+    uvicorn.run(app, host="http://127.0.0.1", port=8000, log_level="info")
