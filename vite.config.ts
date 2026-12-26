@@ -5,6 +5,13 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5179,
-    allowedHosts: ['qweillo.app', '*', 'http://localhost:5173'],
+    strictPort: true,
+    allowedHosts: [".qweillo.app"],
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:7000",
+        changeOrigin: true,
+      },
+    },
   },
 });
