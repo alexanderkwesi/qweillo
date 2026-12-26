@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 5179,
     strictPort: true,
-    allowedHosts: [".qweillo.app"],
+    allowedHosts: ["*","http://localhost:5179",".qweillo.app"],
     proxy: {
       "/api": {
         target: "http://127.0.0.1:7000",
