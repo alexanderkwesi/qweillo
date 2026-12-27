@@ -36,6 +36,10 @@ app.include_router(auth_router)
 app.include_router(paypal_router)
 app.include_router(teams_router, dependencies=[Depends(paid_user)])
 
+from routers.auth import router as auth_router  # adjust to your path
+
+app.include_router(auth_router, prefix="/auth", tags=["auth"])
+
 init_db()
 llm = LLMAdapter()
 
