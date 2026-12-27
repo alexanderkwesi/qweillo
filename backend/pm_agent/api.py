@@ -36,9 +36,11 @@ app.include_router(auth_router)
 app.include_router(paypal_router)
 app.include_router(teams_router, dependencies=[Depends(paid_user)])
 
-from routers.auth import router as auth_router  # adjust to your path
+from fastapi import APIRouter
 
-app.include_router(auth_router, prefix="/auth", tags=["auth"])
+auth_router = APIRouter(prefix="/auth", tags=["auth"])
+
+app.include_router(auth_router)  # must come after the handlers
 
 init_db()
 llm = LLMAdapter()
